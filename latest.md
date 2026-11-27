@@ -1,6 +1,6 @@
 # BAFT Adversarial Resilience & Intrusion Report
 
-**Verdict: ✅ PASS** · generated 2026-11-26 13:08 UTC · commit `5c71a94e802b` · profile `bounded`
+**Verdict: ✅ PASS** · generated 2026-11-27 13:06 UTC · commit `5c71a94e802b` · profile `bounded`
 
 This report is produced automatically by the periodic resilience tester (`tests/adversary/`). It launches a real BAFT EX/IR pair on loopback and, acting as a censor / DoS attacker and as an on-path intruder, tries to break or penetrate it with real traffic. All scenarios are loopback only and never target any third-party host.
 
@@ -8,11 +8,11 @@ This report is produced automatically by the periodic resilience tester (`tests/
 
 | scenario | result | heal | EX rss MB | IR rss MB | EX fd | IR fd | note |
 |---|---|---|---|---|---|---|---|
-| connflood | ✅ | ok | 20 | 18 | 14 | 14 | — |
-| garbage | ✅ | ok | 20 | 20 | 14 | 14 | — |
-| slowloris | ✅ | ok | 22 | 22 | 14 | 14 | — |
-| probe | ✅ | ok | 19 | 21 | 14 | 14 | — |
-| manyflows | ✅ | ok | 25 | 22 | 225 | 225 | — |
+| connflood | ✅ | ok | 20 | 19 | 14 | 14 | — |
+| garbage | ✅ | ok | 20 | 21 | 14 | 14 | — |
+| slowloris | ✅ | ok | 22 | 21 | 14 | 14 | — |
+| probe | ✅ | ok | 22 | 20 | 14 | 14 | — |
+| manyflows | ✅ | ok | 25 | 23 | 204 | 204 | — |
 
 ## 2. Intrusion / penetration attempts
 
@@ -33,8 +33,8 @@ profile=bounded seconds_per=6 workers=16 conns=300 slowloris=200 noise=1
 sha=5c71a94e802b87623e7ce5684a402bfeceecd786
 go version go1.27.3 linux/amd64
 Linux runnervm0hi8g 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
-baseline rss: ex=19MB ir=18MB limit=512MB fd_limit=1024
-probe fingerprints (evidence): {'http_get': (352, False), 'random_256': (103, True), 'empty': (0, False), 'baft_hello_prefix': (0, False)}
+baseline rss: ex=20MB ir=19MB limit=512MB fd_limit=1024
+probe fingerprints (evidence): {'http_get': (352, False), 'random_256': (0, False), 'empty': (0, False), 'baft_hello_prefix': (0, False)}
 probe deterministic: identical input gave the same response (103, True)
 ```
 

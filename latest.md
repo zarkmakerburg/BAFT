@@ -1,6 +1,6 @@
 # BAFT Adversarial Resilience & Intrusion Report
 
-**Verdict: ✅ PASS** · generated 2026-12-06 12:37 UTC · commit `5c71a94e802b` · profile `bounded`
+**Verdict: ✅ PASS** · generated 2026-12-07 14:13 UTC · commit `5c71a94e802b` · profile `bounded`
 
 This report is produced automatically by the periodic resilience tester (`tests/adversary/`). It launches a real BAFT EX/IR pair on loopback and, acting as a censor / DoS attacker and as an on-path intruder, tries to break or penetrate it with real traffic. All scenarios are loopback only and never target any third-party host.
 
@@ -8,11 +8,11 @@ This report is produced automatically by the periodic resilience tester (`tests/
 
 | scenario | result | heal | EX rss MB | IR rss MB | EX fd | IR fd | note |
 |---|---|---|---|---|---|---|---|
-| connflood | ✅ | ok | 21 | 20 | 14 | 14 | — |
+| connflood | ✅ | ok | 20 | 19 | 14 | 14 | — |
 | garbage | ✅ | ok | 20 | 20 | 14 | 14 | — |
-| slowloris | ✅ | ok | 20 | 21 | 14 | 14 | — |
-| probe | ✅ | ok | 21 | 20 | 14 | 14 | — |
-| manyflows | ✅ | ok | 24 | 22 | 185 | 185 | — |
+| slowloris | ✅ | ok | 22 | 19 | 14 | 14 | — |
+| probe | ✅ | ok | 20 | 20 | 14 | 14 | — |
+| manyflows | ✅ | ok | 25 | 23 | 164 | 164 | — |
 
 ## 2. Intrusion / penetration attempts
 

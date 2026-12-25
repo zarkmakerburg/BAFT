@@ -1,6 +1,6 @@
 # BAFT Adversarial Resilience & Intrusion Report
 
-**Verdict: ✅ PASS** · generated 2026-12-24 10:56 UTC · commit `5c71a94e802b` · profile `bounded`
+**Verdict: ✅ PASS** · generated 2026-12-25 11:05 UTC · commit `5c71a94e802b` · profile `bounded`
 
 This report is produced automatically by the periodic resilience tester (`tests/adversary/`). It launches a real BAFT EX/IR pair on loopback and, acting as a censor / DoS attacker and as an on-path intruder, tries to break or penetrate it with real traffic. All scenarios are loopback only and never target any third-party host.
 
@@ -10,9 +10,9 @@ This report is produced automatically by the periodic resilience tester (`tests/
 |---|---|---|---|---|---|---|---|
 | connflood | ✅ | ok | 20 | 20 | 14 | 14 | — |
 | garbage | ✅ | ok | 20 | 20 | 14 | 14 | — |
-| slowloris | ✅ | ok | 21 | 21 | 14 | 14 | — |
-| probe | ✅ | ok | 19 | 21 | 14 | 14 | — |
-| manyflows | ✅ | ok | 24 | 23 | 204 | 204 | — |
+| slowloris | ✅ | ok | 22 | 20 | 14 | 14 | — |
+| probe | ✅ | ok | 20 | 20 | 14 | 14 | — |
+| manyflows | ✅ | ok | 25 | 22 | 201 | 201 | — |
 
 ## 2. Intrusion / penetration attempts
 
@@ -32,9 +32,9 @@ This report is produced automatically by the periodic resilience tester (`tests/
 profile=bounded seconds_per=6 workers=16 conns=300 slowloris=200 noise=1
 sha=5c71a94e802b87623e7ce5684a402bfeceecd786
 go version go1.27.3 linux/amd64
-Linux ip-10-0-138-7 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+Linux ip-10-0-143-28 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
 baseline rss: ex=20MB ir=20MB limit=512MB fd_limit=1024
-probe fingerprints (evidence): {'http_get': (352, False), 'random_256': (103, True), 'empty': (0, False), 'baft_hello_prefix': (0, False)}
+probe fingerprints (evidence): {'http_get': (352, False), 'random_256': (0, False), 'empty': (0, False), 'baft_hello_prefix': (0, False)}
 probe deterministic: identical input gave the same response (103, True)
 ```
 
